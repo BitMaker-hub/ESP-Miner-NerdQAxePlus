@@ -49,6 +49,9 @@ jobs:
           - board: NERDAXEGAIA
             upload_www: false
             label: NerdAxeGaia
+          - board: NERDAXEGAIAPRO
+            upload_www: false
+            label: NerdAxeGaiaPro
           - board: NERDHAXEGAMMA
             upload_www: false
             label: NerdHaxe-Gamma
