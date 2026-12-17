@@ -15,14 +15,14 @@ NerdaxeGaiaPro::NerdaxeGaiaPro() : NerdaxeGaia()
 
     // 2-phase VR gives more current headroom: extend the ASIC frequency scale up to
     // 650 MHz and offer more core voltage to pair with the high frequencies.
-    // Factory default = 550 MHz @ 1060 mV (~3.8 TH/s at ~50 W on the bench, VR and
-    // chip around 62 C with the fan near 65%). Above ~600 MHz the hashrate gain is
-    // small for the extra power, so the default stays below the ceiling.
+    // Factory default = 550 MHz @ 1040 mV (~3.8 TH/s at ~50 W on the bench). Above
+    // ~600 MHz the hashrate gain is small for the extra power, so the default stays
+    // well below the ceiling.
     m_asicFrequencies = {300, 350, 400, 425, 450, 475, 500, 525, 550, 575, 600, 625, 650};
     m_defaultAsicFrequency = m_asicFrequency = 550;
     m_absMaxAsicFrequency  = 650;   // hard ceiling for manual input
     m_asicVoltages = {900, 940, 960, 980, 1000, 1020, 1040, 1060, 1080, 1100, 1150, 1200};
-    m_defaultAsicVoltageMillis = m_asicVoltageMillis = 1060;
+    m_defaultAsicVoltageMillis = m_asicVoltageMillis = 1040;
 
     // Gauge ceilings for the doubled VR capacity (display only, not a runtime cutoff).
     m_maxPin      = 60.0;
