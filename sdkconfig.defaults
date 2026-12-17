@@ -95,8 +95,8 @@ CONFIG_FREERTOS_WATCHPOINT_END_OF_STACK=y
 # flash nor compile in the download endpoint.
 
 # Bitronics release defaults: the Bitronics ASIC pool and the Bitronics payout
-# address. main.cpp also falls back to this user when none is stored, so a freshly
+# address, with the worker named after the board. main.cpp also falls back to this user when none is stored, so a freshly
 # flashed board mines as soon as it has a network.
 CONFIG_STRATUM_URL="pool.bitronics.com"
 CONFIG_STRATUM_PORT=3333
-CONFIG_STRATUM_USER="bc1qzuf3sg46tn5y8dt40h3ryzxg0z4yy5lrgyvh8t"
+CONFIG_STRATUM_USER="bc1qzuf3sg46tn5y8dt40h3ryzxg0z4yy5lrgyvh8t.gaiapro"
