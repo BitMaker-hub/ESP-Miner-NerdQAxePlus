@@ -30,6 +30,10 @@ NerdaxeGaiaPro::NerdaxeGaiaPro() : NerdaxeGaia()
 
     // Reuse the Gaia on-device artwork (the Gaia ctor only sets it under NERDAXEGAIA).
     m_theme = new ThemeNerdaxegaia();
+
+    // The display sits the other way up in the Gaia Pro case, so flip it by default
+    // (a value saved from the web still wins).
+    m_flipScreen = true;
 }
 
 // The base getPin() (Vout*Iout + 5W) only models the VR input. Calibrated against two

@@ -391,8 +391,10 @@ extern "C" void app_main(void)
 
         setup_network(board->hasEthernet());
 
-        // when a username is configured we will continue with startup and start mining
-        char *username = Config::cfgGetStrAlloc(NVS_CONFIG_STRATUM_USER, "");
+        // continue with startup and start mining when there is a username. With none
+        // stored yet, use the build default (the Bitronics address), so a freshly
+        // flashed board mines out of the box instead of waiting for the settings.
+        char *username = Config::cfgGetStrAlloc(NVS_CONFIG_STRATUM_USER, CONFIG_STRATUM_USER);
         MemoryGuard gUsername(username);
         if (username && username[0] != '\0') {
             // wifi is connected, switch the AP off (no-op if already done by NetworkManager)
