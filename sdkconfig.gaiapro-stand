@@ -1,0 +1,4 @@
+# NerdAxe Gaia Pro, stand build (Bitronics). Layer it on top of the defaults:
+#   SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.gaiapro-stand" BOARD=NERDAXEGAIAPRO
+# Same firmware as the case build except that the display is not flipped by default.
+CONFIG_GAIAPRO_STAND=y

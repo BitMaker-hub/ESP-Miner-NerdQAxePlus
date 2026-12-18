@@ -54,6 +54,14 @@ menu "Miner Configuration"
         help
             Fan speed in percentage. Only used if auto fan speed is disabled.
 
+    config GAIAPRO_STAND
+        bool "Gaia Pro on the stand (display not flipped)"
+        default n
+        help
+            Bitronics NerdAxe Gaia Pro only. The default (case) build flips the
+            display; the stand build (sdkconfig.gaiapro-stand) leaves it unflipped.
+            A value saved from the web still wins.
+
     config MEMPOOL_URL
         string "Mempool API base URL"
         default "https://mempool.space"

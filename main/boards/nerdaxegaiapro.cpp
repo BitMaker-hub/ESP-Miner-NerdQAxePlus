@@ -1,3 +1,4 @@
+#include "sdkconfig.h"
 #include "nerdaxegaiapro.h"
 #include "drivers/nerdaxe/TPS546.h"
 
@@ -31,9 +32,20 @@ NerdaxeGaiaPro::NerdaxeGaiaPro() : NerdaxeGaia()
     // Reuse the Gaia on-device artwork (the Gaia ctor only sets it under NERDAXEGAIA).
     m_theme = new ThemeNerdaxegaia();
 
-    // The display sits the other way up in the Gaia Pro case, so flip it by default
-    // (a value saved from the web still wins).
+    // Fan in auto (PID) aiming at 65 C instead of a fixed 100%: much quieter, and the
+    // ASIC overheat shutdown (CONFIG_OVERHEAT_TEMP, 75 C) still guards it. Values saved
+    // from the web still win.
+    m_fanMode[0] = 2;   // PID
+    m_pidSettings[0].targetTemp = 65;
+
+#ifdef CONFIG_GAIAPRO_STAND
+    // Stand build: the display already reads the right way up, so no flip.
+    m_flipScreen = false;
+#else
+    // Case build: the display sits the other way up in the Gaia Pro case, so flip it
+    // by default (a value saved from the web still wins).
     m_flipScreen = true;
+#endif
 }
 
 // The base getPin() (Vout*Iout + 5W) only models the VR input. Calibrated against two
